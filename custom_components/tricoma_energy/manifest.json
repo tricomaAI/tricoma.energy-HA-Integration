@@ -1,0 +1,12 @@
+{
+  "domain": "tricoma_energy",
+  "name": "tricoma.energy",
+  "codeowners": ["@tricomaAI"],
+  "config_flow": true,
+  "documentation": "https://github.com/tricomaAI/tricoma.energy-HA-Integration#readme",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/tricomaAI/tricoma.energy-HA-Integration/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}

@@ -1,0 +1,30 @@
+{
+  "title": "tricoma.energy",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Home Assistant mit tricoma verbinden",
+        "description": "Verwende das Portal von tricoma.energy oder die HTTPS-Adresse deines eigenen tricoma. Das lokale Token bleibt in Home Assistant. Aktiviere die Steuerung nur, wenn du über tricoma schalten möchtest.",
+        "data": {
+          "target": "Adresse von tricoma oder dem Portal von tricoma.energy",
+          "code": "Kopplungscode",
+          "local": "Lokale Home-Assistant-Adresse",
+          "token": "Lokales Home-Assistant-Zugriffstoken",
+          "controls": "Steuerung von Schaltern, Klima und Laden mit freigegebener Karte erlauben"
+        }
+      },
+      "confirm": {
+        "title": "Gerät bestätigen",
+        "description": "Vergleiche die Kontrollnummer **{pin}** mit der Anzeige in tricoma. Bestätige dort die Kopplung und klicke anschließend hier auf Absenden."
+      }
+    },
+    "error": {
+      "invalid_auth": "Home Assistant lehnt das lokale Token ab.",
+      "cannot_connect": "Adresse, Erreichbarkeit und Gültigkeit des Kopplungscodes prüfen.",
+      "pending": "Freigabe in tricoma steht noch aus."
+    },
+    "abort": {
+      "already_configured": "Diese Schnittstelle ist bereits eingerichtet."
+    }
+  }
+}

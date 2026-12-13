@@ -1,0 +1,30 @@
+{
+  "title": "tricoma.energy",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Home Assistant to tricoma",
+        "description": "Use the Energy portal or the HTTPS origin of your own tricoma. Your local token stays in Home Assistant.",
+        "data": {
+          "target": "tricoma or Energy portal URL",
+          "code": "Pairing code",
+          "local": "Local Home Assistant address",
+          "token": "Local Home Assistant access token",
+          "controls": "Allow switch and climate controls and charging with an authorised card"
+        }
+      },
+      "confirm": {
+        "title": "Confirm this device",
+        "description": "Check that tricoma shows **{pin}**. Confirm there first, then submit here."
+      }
+    },
+    "error": {
+      "invalid_auth": "Home Assistant rejected the local token.",
+      "cannot_connect": "Check both addresses and the pairing code.",
+      "pending": "Awaiting approval in tricoma."
+    },
+    "abort": {
+      "already_configured": "This connection already exists."
+    }
+  }
+}
