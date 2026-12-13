@@ -8,7 +8,7 @@ from .bridge import run
 from .energy import EnergyCoordinator
 
 DOMAIN = "tricoma_energy"
-PLATFORMS = (Platform.SENSOR, Platform.BINARY_SENSOR, Platform.BUTTON)
+PLATFORMS = (Platform.SENSOR, Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SELECT)
 
 
 async def async_setup_entry(hass, entry):

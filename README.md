@@ -2,7 +2,7 @@
 
 <img src="custom_components/tricoma_energy/brand/icon.png" width="72" alt="tricoma.energy">
 
-Version 0.2.0 · Für das [Portal von tricoma.energy](https://portal.tricoma.energy/Smart-Home-/-Schnittstellen/) und die Haussteuerung im eigenen tricoma.
+Version 0.3.0 · Für das [Portal von tricoma.energy](https://portal.tricoma.energy/Smart-Home-/-Schnittstellen/) und die Haussteuerung im eigenen tricoma.
 
 Die Integration öffnet aus Home Assistant eine verschlüsselte WebSocket-Verbindung zum gemeinsamen tricoma-Gateway. Du brauchst keine eingehende Portfreigabe. Die Integration ruft die Home-Assistant-API im Heimnetz auf. Der Gateway-Server erhält die angeforderten Daten, darunter die Zustandsliste, und leitet sie an dein tricoma weiter. Das lokale Zugriffstoken wird bei der Kopplung nicht an das Gateway übertragen.
 
@@ -51,6 +51,23 @@ Für eine eigene Ansicht öffne **Einstellungen → Geräte & Dienste → tricom
 4. Bei angeschlossenem Fahrzeug und freier, betriebsbereiter Wallbox wird **Laden starten** verfügbar. Es gelten die Konditionen der ausgewählten Ladekarte. Auch Automationen können die Schaltflächen betätigen. **Laden stoppen** ist nur für eine über diese Kopplung gestartete Sitzung mit derselben Karte möglich. Beende die Sitzung vor einem Kartenwechsel.
 
 Setze die Auswahl auf **Keine Standard-Ladekarte**, um die Ladesteuerung zu sperren. Meldet eine Wallbox keinen Fahrzeug-Akkustand, bleibt der Sensor nicht verfügbar. Der Speicherstand der Hausbatterie ist ein eigener Wert.
+
+## Energiemanagement in Home Assistant
+
+Für jede Gruppe am gekoppelten Standort erscheint ein Gerät unter **Klima und Heizung**, **Schalter und Aktoren** oder **Wallboxen**. Die Installation lässt die bisherigen Vorgaben unverändert. **Zuletzt angewandte Regel** zeigt die letzte Auswertung einschließlich Zeitpunkt, Prioritäten und Vorgabe in den Attributen. Eine pausierte Gruppe kann hier noch den letzten Wert anzeigen.
+
+Mit Steuerfreigabe gibt es je Gruppe zwei Auswahlfelder. Füge sie als Entitäten zu einem Dashboard hinzu oder verwende in Automationen die Aktion `select.select_option` mit der exakten Option aus der Liste.
+
+| Auswahl | Wirkung in tricoma |
+|---|---|
+| Profil und Regel → Automatik | Aktiviert die Gruppe. tricoma wertet Bedingungen und Prioritäten aus. |
+| Profil und Regel → Profilname mit Nummer | Aktiviert die Gruppe und setzt diese Regel fest. Ihre normalen Auswahlbedingungen werden übergangen, bis du wieder Automatik wählst. Die Nummer unterscheidet gleichnamige Regeln. |
+| Profil und Regel → Pausiert | Unterbricht weitere Auswertungen dieser Gruppe. Bereits eingeschaltete Geräte können eingeschaltet bleiben. |
+| Prüfintervall | Wähle jeden Durchlauf oder einen der für das System angebotenen Minutenwerte. Dadurch bleibt die Betriebsart erhalten. |
+
+Die Auswahl wird in tricoma gespeichert. Geräte reagieren beim nächsten fälligen Regellauf. Prüfe vor dem Aktivieren die hinterlegten Aktionen, besonders bei Wallboxen. Regeln können unabhängig von den Schaltflächen für direktes Laden vorhandene Ladeautomationen ausführen. Deren Freigaben und Abrechnung bleiben in tricoma konfiguriert. Bedingungen, Gerätezuordnung und neue Regeln bearbeitest du weiterhin im Energiemanagement des Portals oder deines tricoma. Änderungen dort werden beim nächsten Abruf in Home Assistant sichtbar.
+
+Wenn sich die Konfiguration zeitgleich geändert hat, lade die Ansicht neu und prüfe die Auswahl. Eine ältere Schnittstelle ohne Gruppen liefert weiterhin die bisherigen Daten.
 
 ## Rückwechsel und Widerruf
 

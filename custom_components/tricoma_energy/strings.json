@@ -10,7 +10,7 @@
           "code": "Pairing code",
           "local": "Local Home Assistant address",
           "token": "Local Home Assistant access token",
-          "controls": "Allow switch and climate controls and charging with an authorised card"
+          "controls": "Allow switch, climate and energy profile controls and direct charging with an authorised card"
         }
       },
       "confirm": {

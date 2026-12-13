@@ -10,7 +10,7 @@
           "code": "Kopplungscode",
           "local": "Lokale Home-Assistant-Adresse",
           "token": "Lokales Home-Assistant-Zugriffstoken",
-          "controls": "Steuerung von Schaltern, Klima und Laden mit freigegebener Karte erlauben"
+          "controls": "Schalter, Klima und Energieprofile steuern und direktes Laden mit freigegebener Karte erlauben"
         }
       },
       "confirm": {

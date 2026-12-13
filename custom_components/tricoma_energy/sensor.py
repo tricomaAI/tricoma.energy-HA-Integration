@@ -1,6 +1,6 @@
 """Energy, electricity prices and charging statistics."""
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-from .energy import EnergyEntity, discover
+from .energy import EnergyEntity, ProfileEntity, discover, discover_profiles
 
 POWER = SensorDeviceClass.POWER
 BATTERY = SensorDeviceClass.BATTERY
@@ -62,6 +62,22 @@ class EnergySensor(EnergyEntity, SensorEntity):
         return None
 
 
+class AppliedRule(ProfileEntity, SensorEntity):
+    @property
+    def native_value(self):
+        current = self.row.get("current", 0)
+        return self.rules.get(current, f"Regel #{current}" if current else "Keine Regel")
+
+    @property
+    def extra_state_attributes(self):
+        return {"gruppe": self.row.get("name"), "aktiv": self.row.get("active"),
+                "vorgabe": {-1: "Pausiert", 0: "Automatik", **self.rules}.get(self.mode),
+                "pruefintervall_minuten": self.row.get("interval"),
+                "letzte_pruefung": self.row.get("last_run"), "regeln": self.row.get("rules", [])}
+
+
 async def async_setup_entry(hass, entry, async_add_entities):
     discover(entry, async_add_entities,
              lambda c, box: (EnergySensor(c, box, k, v) for k, v in (BOX if box else SITE).items()))
+    discover_profiles(entry, async_add_entities,
+                      lambda c, g: [AppliedRule(c, g, "current", "Zuletzt angewandte Regel", "history")])
